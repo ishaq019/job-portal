@@ -1,8 +1,11 @@
 // Axios-based API service for communicating with FastAPI backend
 import axios from 'axios';
 
-// Configure API base URL to point to the backend server
-export const API_BASE_URL = 'http://localhost:8000/api';
+// Configure API base URL (supports Vite env vars) with fallback
+// Use Vite variable if defined: import.meta.env.VITE_API_BASE_URL
+const detected = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_API_BASE_URL) ||
+  (typeof window !== 'undefined' && window.__API_BASE_URL__);
+export const API_BASE_URL = detected || 'http://localhost:8000/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -10,12 +13,16 @@ const api = axios.create({
   timeout: 20000
 });
 
-// Attach token automatically if present
+let inMemoryToken = null;
+export function setAuthToken(token) {
+  inMemoryToken = token;
+  if (token) localStorage.setItem('token', token); else localStorage.removeItem('token');
+}
+
+// Attach token automatically if present (in-memory preferred for faster revocation)
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('token');
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
+  const token = inMemoryToken || localStorage.getItem('token');
+  if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
 
