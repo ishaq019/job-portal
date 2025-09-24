@@ -1,0 +1,43 @@
+# Core FastAPI dependencies
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+python-multipart==0.0.12
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-dotenv==1.0.1
+
+# Database - Using SQLite for simplicity
+sqlalchemy==2.0.35
+
+# Authentication
+bcrypt==4.2.1
+
+# Data validation
+pydantic[email]==2.10.2
+pydantic-settings==2.6.1
+
+# Model persistence
+joblib
+
+# Basic ML stack (compatible with Python 3.13)
+numpy
+pandas
+scikit-learn
+
+# Basic NLP (will implement without complex dependencies)
+nltk
+
+# Resume parsing libs
+PyPDF2==3.0.1
+python-docx==1.1.0
+pdfminer.six==20221105
+
+# Reporting
+fpdf2==2.7.9
+
+# Additional utilities
+requests
+aiofiles
+
+# Testing (optional / dev)
+pytest

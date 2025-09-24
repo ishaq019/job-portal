@@ -1,0 +1,78 @@
+/* Tailwind layer directives moved to tailwind.css to satisfy tooling that flags unknown at-rules here. */
+
+/* Embla Carousel Base Styles */
+.embla {
+  overflow: hidden;
+}
+.embla__container {
+  display: flex;
+}
+.embla__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+/* Base typography */
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #1f2937; /* gray-800 */
+  background: #f9fafb; /* gray-50 */
+}
+body.dark {
+  background:#111827; /* gray-900 */
+  color:#f3f4f6; /* gray-100 */
+}
+
+/* Buttons */
+.btn-primary {
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:0.375rem;
+  background:#4f46e5; /* brand-600 */
+  color:#fff;font-weight:500;padding:0.5rem 1rem;font-size:0.875rem;line-height:1.25rem;
+  box-shadow:0 4px 20px -2px rgba(0,0,0,0.08);
+  transition:background-color .18s ease, box-shadow .18s ease;
+}
+.btn-primary:hover { background:#4338ca; }
+.btn-primary:disabled { opacity:.6;cursor:not-allowed; }
+
+.btn-outline {
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:0.375rem;border:1px solid #a5b4fc; /* brand-300 */
+  color:#4338ca; /* brand-700 */
+  font-weight:500;padding:0.5rem 1rem;font-size:0.875rem;line-height:1.25rem;transition:background-color .18s ease,color .18s ease;
+}
+.btn-outline:hover { background:#eef2ff; }
+.btn-outline:disabled { opacity:.6;cursor:not-allowed; }
+
+/* Card */
+.card { background:#ffffff; border:1px solid #f3f4f6; border-radius:0.75rem; padding:1.5rem; position:relative; overflow:hidden; box-shadow:0 4px 20px -2px rgba(0,0,0,0.08); }
+body.dark .card { background:#1f2937; border-color:#374151; }
+
+/* Inputs */
+.input-field { width:100%; border:1px solid #d1d5db; border-radius:0.375rem; padding:0.5rem 0.75rem; background:#ffffff; color:#1f2937; font-size:0.875rem; line-height:1.25rem; transition:border-color .18s ease, box-shadow .18s ease; }
+.input-field:focus { outline:2px solid transparent; outline-offset:2px; border-color:#6366f1; box-shadow:0 0 0 2px rgba(99,102,241,0.4); }
+body.dark .input-field { background:#1f2937; border-color:#4b5563; color:#f3f4f6; }
+.input-field::placeholder { color:#9ca3af; }
+.input-field:disabled { background:#f3f4f6; cursor:not-allowed; opacity:.7; }
+body.dark .input-field:disabled { background:#374151; }
+
+/* Badge */
+.badge { display:inline-flex;align-items:center;border-radius:9999px;padding:0.125rem 0.625rem;font-size:0.75rem;line-height:1rem;font-weight:500;background:#e0e7ff;color:#4338ca; }
+body.dark .badge { background:rgba(79,70,229,0.25); color:#c7d2fe; }
+
+/* Skip link */
+.skip-link { position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden; }
+.skip-link:focus { position:fixed;left:0.75rem;top:0.75rem;width:auto;height:auto;padding:0.5rem 1rem;background:#4f46e5;color:#fff;border-radius:0.375rem;z-index:1000;box-shadow:0 0 0 3px rgba(99,102,241,0.4); }
+
+/* Simple fade-in utility (rely on motion libs for complex) */
+.fade-in { animation:fadeIn .4s ease both; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(4px);} to { opacity:1; transform:translateY(0);} }
+
+/* Scrollbar styling (webkit) */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #f3f4f6; }
+::-webkit-scrollbar-thumb { background: #a5b4fc; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #818cf8; }
+
